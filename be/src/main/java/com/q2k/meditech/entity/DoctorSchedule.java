@@ -1,0 +1,42 @@
+package com.q2k.meditech.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalTime;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Entity
+@Table(
+        name = "doctor_schedules",
+        uniqueConstraints = @UniqueConstraint(name = "unique_doctor_schedule", columnNames = {"doctor_id", "day_of_week", "start_time"})
+)
+public class DoctorSchedule extends BaseEntity {
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "doctor_id", nullable = false)
+    private Doctor doctor;
+
+    @Column(name = "day_of_week", nullable = false)
+    private Integer dayOfWeek; // 1=Monday, 7=Sunday
+
+    @Column(name = "start_time", nullable = false)
+    private LocalTime startTime;
+
+    @Column(name = "end_time", nullable = false)
+    private LocalTime endTime;
+
+    @Column(name = "slot_duration", columnDefinition = "INT DEFAULT 30")
+    private Integer slotDuration;
+
+    @Column(name = "max_patients")
+    @Builder.Default
+    private Integer maxPatients = 20;
+
+    @Column(name = "is_active", columnDefinition = "TINYINT(1) DEFAULT 1")
+    private Boolean isActive;
+}
